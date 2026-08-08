@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeFlow — Твой мир аниме</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <nav>
+        <div class="logo">Anime<span>Flow</span></div>
+        <div class="nav-links" id="navLinks">
+            <button onclick="showPage('home')">Главная</button>
+            <button onclick="showPage('profile')" id="profileBtn" class="hidden">Профиль</button>
+            <button onclick="showPage('auth')" id="authBtn">Войти / Регистрация</button>
+            <button onclick="toggleTheme()" id="themeBtn">🌓</button>
+        </div>
+    </nav>
+
+    <main id="mainContent">
+        <!-- Главная страница -->
+        <section id="homePage" class="page">
+            <div class="search-bar">
+                <input type="text" id="animeSearch" placeholder="Поиск аниме...">
+                <button onclick="searchAnime()">Найти</button>
+            </div>
+            <div class="anime-grid" id="animeGrid">
+                <!-- Сюда загрузится аниме -->
+            </div>
+        </section>
+
+        <!-- Страница профиля -->
+        <section id="profilePage" class="page hidden">
+            <div class="profile-header">
+                <img id="userAvatar" src="https://via.placeholder.com/150" alt="Avatar">
+                <input type="file" id="avatarInput" accept="image/*" class="hidden">
+                <h2 id="userNameDisplay">Пользователь</h2>
+                <button onclick="document.getElementById('avatarInput').click()">Сменить аватар</button>
+                <button onclick="logout()" class="btn-danger">Выйти</button>
+            </div>
+            <div class="user-lists">
+                <div class="list-section">
+                    <h3>❤️ Избранное</h3>
+                    <div class="list-grid" id="favList"></div>
+                </div>
+                <div class="list-section">
+                    <h3>✅ Просмотрено</h3>
+                    <div class="list-grid" id="watchedList"></div>
+                </div>
+                <div class="list-section">
+                    <h3>❌ Брошено</h3>
+                    <div class="list-grid" id="droppedList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница Авторизации -->
+        <section id="authPage" class="page hidden">
+            <div class="auth-container">
+                <div id="loginForm">
+                    <h2>Вход</h2>
+                    <input type="text" id="loginUser" placeholder="Логин">
+                    <input type="password" id="loginPass" placeholder="Пароль">
+                    <button onclick="authAction('login')">Войти</button>
+
